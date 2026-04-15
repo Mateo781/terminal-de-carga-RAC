@@ -1,0 +1,269 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #111111;
+      --green-mid:   #3ab54a;
+      --green-acc:   #3ab54a;
+      --green-light: #b6e5bc;
+      --cream:       #f7f7f7;
+      --text-main:   #111111;
+      --text-muted:  #555555;
+      --border:      rgba(58,181,74,0.3);
+      --glass-bg:    rgba(255,255,255,0.72);
+      --glass-blur:  blur(18px);
+      --radius:      14px;
+      --font-body:   'DM Sans', sans-serif;
+      --font-mono:   'IBM Plex Mono', monospace;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f7f7f7;
+      background-image:
+        radial-gradient(ellipse 70% 50% at 15% 25%, rgba(58,181,74,0.1) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 70% at 85% 75%, rgba(58,181,74,0.07) 0%, transparent 50%);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 3rem 1rem;
+      font-family: var(--font-body);
+      color: var(--text-main);
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    /* --- Header --- */
+    .header {
+      margin-bottom: 2rem;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 0.4rem;
+      padding: 1rem;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    .logo-text {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 17px;
+      letter-spacing: 0.12em;
+      color: var(--text-main);
+    }
+
+    .header-subtitle {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    /* --- Card glass --- */
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+
+    /* --- Image Upload --- */
+    .upload-zone {
+      border: 1.5px dashed var(--green-acc);
+      border-radius: var(--radius);
+      height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, background 0.2s;
+      background: rgba(90,158,90,0.04);
+      margin-bottom: 1.6rem;
+    }
+
+    .upload-zone:hover { border-color: var(--green-mid); background: rgba(90,158,90,0.08); }
+
+    .upload-zone.has-image { border-style: solid; }
+
+    .upload-zone input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+
+    .upload-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .upload-placeholder svg { opacity: 0.5; }
+
+    .upload-placeholder span {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .preview-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: calc(var(--radius) - 2px);
+      display: none;
+    }
+
+    .preview-overlay {
+      position: absolute; inset: 0;
+      background: rgba(26,46,26,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: calc(var(--radius) - 2px);
+    }
+
+    .upload-zone.has-image .preview-img { display: block; }
+    .upload-zone.has-image .preview-overlay { display: flex; }
+    .upload-zone.has-image .upload-placeholder { display: none; }
+
+    .overlay-text {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #e8f4e8;
+      letter-spacing: 0.08em;
+    }
+
+    /* --- Fields --- */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--green-acc);
+      background: rgba(255,255,255,0.9);
+    }
+
+    .field input.valid   { border-color: var(--green-acc); }
+    .field input.invalid { border-color: #c0392b; }
+
+    .field .hint {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: #c0392b;
+      display: none;
+    }
+
+    .field.show-hint .hint { display: block; }
+
+    /* Select arrow */
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: '';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid var(--green-acc);
+      pointer-events: none;
+    }
+
+    /* --- Submit --- */
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background: var(--green-mid);
+      color: #e8f4e8;
+      border: none;
+      border-radius: 9px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-submit:hover  { background: var(--green-dark); }
+    .btn-submit:active { transform: scale(0.98); }
+
+    /* --- Footer --- */
+    .footer {
+      text-align: center;
+      margin-top: 1.2rem;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* --- Toastify overrides --- */
+    .toastify {
+      font-family: var(--font-mono) !important;
+      font-size: 13px !important;
+      border-radius: 10px !important;
+    }
